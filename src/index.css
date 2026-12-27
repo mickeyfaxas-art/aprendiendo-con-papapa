@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --bg-parchment: #fffbf2;
+  --bg-warm-card: #ffffff;
+  --ink-navy: #1e293b;
+  --ink-muted: #475569;
+  --accent-amber: #f59e0b;
+  --accent-coral: #e11d48;
+  --accent-sky: #0284c7;
+  --target-size: 40px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 48px;
+  }
+}
+
+html {
+  background-color: var(--bg-parchment);
+  color: var(--ink-navy);
+  font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 12% 10%, rgba(253, 230, 138, 0.45), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(186, 230, 253, 0.45), transparent 34%),
+    radial-gradient(circle at 80% 85%, rgba(254, 215, 170, 0.35), transparent 38%),
+    var(--bg-parchment);
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+img, video {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+:where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), [role="button"], nav a) {
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+}
+
+:where(a:any-link, button, input, select, textarea):focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
+}
+
+/* Modern Web Guidance: Native Modal Dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: min(90dvh, 760px);
+  max-width: min(94vw, 640px);
+  border: none;
+  padding: 0;
+  border-radius: 1.75rem;
+  background: transparent;
+  box-shadow: 0 25px 60px -15px rgba(30, 41, 59, 0.35);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@keyframes electronFlow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes electronFlowReverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 24;
+  }
+}
+
+@keyframes spinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gentleShake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-3px, 1px); }
+  40% { transform: translate(3px, -1px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(3px, 1px); }
+}
+
+.animate-electron {
+  stroke-dasharray: 4 10;
+  animation: electronFlow 0.9s linear infinite;
+}
+
+.animate-electron-reverse {
+  stroke-dasharray: 4 10;
+  animation: electronFlowReverse 0.9s linear infinite;
+}
+
+.animate-spin-cw {
+  animation: spinCW var(--spin-duration, 1.2s) linear infinite;
+}
+
+.animate-spin-ccw {
+  animation: spinCCW var(--spin-duration, 1.2s) linear infinite;
+}
+
+.animate-shake {
+  animation: gentleShake 0.35s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-electron,
+  .animate-electron-reverse,
+  .animate-spin-cw,
+  .animate-spin-ccw,
+  .animate-shake {
+    animation-duration: 3s;
+  }
+}

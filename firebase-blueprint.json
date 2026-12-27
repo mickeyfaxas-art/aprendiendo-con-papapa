@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "LearnerProgress": {
+      "title": "Learner Progress",
+      "description": "Tracks a grandchild's progress, completed stations, earned badges, and cleared science misconceptions in a learning module.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the family workspace owner.",
+          "maxLength": 128
+        },
+        "sharedEmails": {
+          "type": "array",
+          "description": "Verified Google emails of family members allowed to view and sync progress.",
+          "items": { "type": "string", "maxLength": 120 },
+          "maxItems": 10
+        },
+        "learnerId": {
+          "type": "string",
+          "description": "Identifier of the child profile.",
+          "enum": ["tomas", "manuel", "gonzalo"]
+        },
+        "moduleId": {
+          "type": "string",
+          "description": "Identifier of the curriculum module.",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "completedStations": {
+          "type": "array",
+          "description": "List of completed station IDs.",
+          "items": { "type": "string", "maxLength": 32 },
+          "maxItems": 20
+        },
+        "checkpoint1Score": {
+          "type": "integer",
+          "description": "Number of correct predictions in Checkpoint 1 (0-4).",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "finalScore": {
+          "type": "integer",
+          "description": "Score on the final challenge (0-100).",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total stars earned in this module.",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "badges": {
+          "type": "array",
+          "description": "Unlocked badge identifiers.",
+          "items": { "type": "string", "maxLength": 48 },
+          "maxItems": 20
+        },
+        "misconceptionsCleared": {
+          "type": "array",
+          "description": "Scientific misconceptions resolved through inquiry.",
+          "items": { "type": "string", "maxLength": 48 },
+          "maxItems": 15
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp or Firestore server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "sharedEmails",
+        "learnerId",
+        "moduleId",
+        "completedStations",
+        "checkpoint1Score",
+        "finalScore",
+        "totalStars",
+        "badges",
+        "misconceptionsCleared",
+        "updatedAt"
+      ]
+    },
+    "NotebookEntry": {
+      "title": "Science Notebook Entry",
+      "description": "A child's prediction, circuit experiment result (worked or did not work), and reflection in their Cuaderno de Científico.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sharedEmails": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 120 },
+          "maxItems": 10
+        },
+        "learnerId": {
+          "type": "string",
+          "enum": ["tomas", "manuel", "gonzalo"]
+        },
+        "stationId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "prediction": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "outcome": {
+          "type": "string",
+          "enum": ["worked", "did_not_work"]
+        },
+        "reflection": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "circuitSummary": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "createdAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ownerId",
+        "sharedEmails",
+        "learnerId",
+        "stationId",
+        "title",
+        "prediction",
+        "outcome",
+        "reflection",
+        "circuitSummary",
+        "createdAt"
+      ]
+    },
+    "HomeMissionRecord": {
+      "title": "Home Mission Completion",
+      "description": "Tracks completion of a hands-on home exploration mission guided by parents or Papapa.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sharedEmails": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 120 },
+          "maxItems": 10
+        },
+        "missionKey": {
+          "type": "string",
+          "maxLength": 50,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "learnerId": {
+          "type": "string",
+          "enum": ["tomas", "manuel", "gonzalo", "duo-gm"]
+        },
+        "completedBy": {
+          "type": "string",
+          "enum": ["mikey", "maria-virginia", "papapa"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "completedAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ownerId",
+        "sharedEmails",
+        "missionKey",
+        "learnerId",
+        "completedBy",
+        "notes",
+        "completedAt"
+      ]
+    },
+    "WeeklyMission": {
+      "title": "Weekly Mission Assignment",
+      "description": "A learning mission assigned by Papapa for a specific child or sibling duo.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "sharedEmails": {
+          "type": "array",
+          "items": { "type": "string", "maxLength": 120 },
+          "maxItems": 10
+        },
+        "targetLearner": {
+          "type": "string",
+          "enum": ["tomas", "manuel", "gonzalo", "duo-gm"]
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "stationId": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "done"]
+        },
+        "createdAt": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "ownerId",
+        "sharedEmails",
+        "targetLearner",
+        "title",
+        "instructions",
+        "stationId",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/learnerProgress/{progressId}": {
+      "schema": "LearnerProgress",
+      "description": "Per-learner module progress synced across family tablets."
+    },
+    "/notebookEntries/{entryId}": {
+      "schema": "NotebookEntry",
+      "description": "Saved science predictions, experiments, and reflections."
+    },
+    "/homeMissions/{missionId}": {
+      "schema": "HomeMissionRecord",
+      "description": "Hands-on home exploration activities completed with parents or Papapa."
+    },
+    "/weeklyMissions/{assignmentId}": {
+      "schema": "WeeklyMission",
+      "description": "Weekly goals assigned by Papapa for individual learners or the sibling duo."
+    }
+  }
+}
